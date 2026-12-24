@@ -21,8 +21,8 @@ A lightweight, **zero-budget (₹0)**, industry-oriented **SOC Monitoring Home L
 
 - [x] **Phase 1:** Lab architecture and environment preparation
 - [x] **Phase 2:** Splunk Enterprise installation and initial configuration (`Splunk 10.9.0.3`, port `9997` listening, macOS Firewall rule configured)
-- [ ] **Phase 3:** Windows 11 Pro log collection *(Next)*
-- [ ] **Phase 4:** Kali Linux log collection using Universal Forwarder
+- [x] **Phase 3:** Windows 11 Pro (`ARM64`) log collection using Splunk Universal Forwarder (`WinEventLog:Security`, `System`, `Application` verified live!)
+- [ ] **Phase 4:** Kali Linux log collection using Universal Forwarder *(Next)*
 - [ ] **Phase 5:** Splunk indexes, inputs, and data sources
 - [ ] **Phase 6:** Windows and Linux security monitoring dashboards
 - [ ] **Phase 7:** SPL detection rules and alerts

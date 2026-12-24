@@ -42,7 +42,7 @@ flowchart LR
 
 ### Key Architecture Notes for Apple Silicon (M1)
 1. **Splunk Enterprise on macOS M1:** Uses Rosetta 2 translation (works cleanly for lab workloads). Avoid enabling `boot-start` on 8 GB RAM; start/stop manually (`splunk start` / `splunk stop`).
-2. **Windows 11 Pro ARM64:** Splunk does not provide a native Windows ARM64 Universal Forwarder. Phase 3 tests the x64 Universal Forwarder under emulation with a zero-cost **PowerShell + Splunk HEC** fallback ready if `WinEventLog://` exhibits emulation issues.
+2. **Windows 11 Pro ARM64:** Although Splunk does not ship a native Windows ARM64 Universal Forwarder, testing **Splunk Universal Forwarder `10.9.0.3` (x64 MSI)** under Windows 11 ARM64 emulation succeeded in this lab (`splunk-winevtlog.exe` running and actively forwarding `WinEventLog:Security`, `WinEventLog:System`, and `WinEventLog:Application` to `192.168.64.1:9997`). *(Verified Phase 3 initial counts: Security=24, System=192, Application=67.)*
 3. **Kali Linux ARM64 (`aarch64`):** Native Linux ARM64 Universal Forwarder is supported.
 
 ---
