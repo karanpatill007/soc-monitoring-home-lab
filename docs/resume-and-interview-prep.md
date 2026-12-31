@@ -6,7 +6,7 @@
 
 ### Version A — Detailed (Recommended for Freshers / SOC L1 Resumes)
 **SOC Monitoring Home Lab | Splunk Enterprise, Windows 11, Kali Linux, MITRE ATT&CK** *(GitHub Link)*
-- Architected a lightweight, zero-budget SOC home lab on Apple Silicon (M1, 8 GB RAM) using **Splunk Enterprise (`10.9.0.3`)** and **UTM**, ingesting **2,800+ live Windows & Linux events** via **Splunk Universal Forwarder** into segregated custom indexes (`windows_logs`, `linux_logs`).
+- Architected a lightweight SOC home lab on Apple Silicon (M1, 8 GB RAM) using **Splunk Enterprise (`10.9.0.3`)** and **UTM**, ingesting **2,800+ live Windows & Linux events** via **Splunk Universal Forwarder** into segregated custom indexes (`windows_logs`, `linux_logs`).
 - Engineered **7 SPL detection rules** and **3 scheduled alerts** targeting brute force (`4625` / SSH), password spraying, local account creation (`4720`), and privilege escalation (`4732` / `sudo`), using `rex`, `bucket`, `mvindex`, and `stats`-based correlation to reduce false positives.
 - Built an interactive dark-theme **Splunk Security Monitoring Dashboard (SimpleXML)** featuring KPI counters, threat gauge, endpoint health monitoring, auto-classified severity badges, and live **MITRE ATT&CK mapping** (**90+ mapped signals** across 7 techniques).
 - Executed controlled attack simulations, performed **9-step SOC L1 triage**, and authored **2 forensic incident investigation reports** (`INC-2026-001`, `INC-2026-002`) with exact timelines, verdicts (BTP/TP/FP), containment steps, and detection tuning recommendations.
@@ -17,7 +17,7 @@
 ---
 
 ## 2. LinkedIn Post Template (Optional)
-> Just built a complete **SOC Monitoring Home Lab** from scratch on a **MacBook Air M1 (8 GB RAM, ₹0 budget, no Docker)** using **Splunk Enterprise 10.9.0.3**, **Windows 11 Pro**, and **Kali Linux**!
+> Just built a complete **SOC Monitoring Home Lab** from scratch on a **MacBook Air M1 (8 GB RAM, no Docker)** using **Splunk Enterprise 10.9.0.3**, **Windows 11 Pro**, and **Kali Linux**!
 >
 > What I implemented:
 > - Multi-OS log ingestion via Splunk Universal Forwarders (`windows_logs` & `linux_logs`)

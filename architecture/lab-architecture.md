@@ -4,7 +4,7 @@
 
 - **Hardware:** MacBook Air M1 (Apple Silicon, **8 GB Unified Memory**)
 - **Virtualization:** UTM (`Shared Network` NAT subnet `192.168.64.0/24`)
-- **Constraints:** No Docker, lightweight footprint, **₹0 budget**
+- **Constraints:** No Docker, lightweight resource footprint
 
 Because running a dedicated SIEM VM or Docker emulation alongside Windows and Kali exceeds 8 GB RAM comfortably, **Splunk Enterprise runs directly on the macOS host via Rosetta 2**.
 

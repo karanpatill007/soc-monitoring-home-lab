@@ -1,6 +1,6 @@
 # SOC Monitoring Home Lab (Splunk Enterprise on Apple Silicon M1)
 
-A lightweight, **zero-budget (₹0)**, industry-oriented **SOC Monitoring Home Lab** built on a **MacBook Air M1 (8 GB RAM)** without Docker. Demonstrates end-to-end **SIEM log ingestion, custom indexing, dark-theme SOC dashboards, SPL detection engineering, live scheduled alerting, controlled attack simulations, SOC L1 triage, MITRE ATT&CK mapping, and forensic incident reporting**.
+A lightweight, industry-oriented **SOC Monitoring Home Lab** built on a **MacBook Air M1 (8 GB RAM)** without Docker. Demonstrates end-to-end **SIEM log ingestion, custom indexing, dark-theme SOC dashboards, SPL detection engineering, live scheduled alerting, controlled attack simulations, SOC L1 triage, MITRE ATT&CK mapping, and forensic incident reporting**.
 
 ---
 
@@ -8,13 +8,15 @@ A lightweight, **zero-budget (₹0)**, industry-oriented **SOC Monitoring Home L
 
 | Metric | Verified Result |
 | :--- | :--- |
-| **Total Budget** | **₹0** (Splunk Enterprise 60-day trial, free Universal Forwarders, UTM) |
+| **Tooling** | Splunk Enterprise (60-day trial), Splunk Universal Forwarders, UTM |
 | **Hardware** | MacBook Air M1 (`arm64`), **8 GB RAM**, no Docker |
 | **Total Ingested Events** | **`2,821`** (`windows_logs`: `294` · `linux_logs`: `2,527`) |
 | **High-Risk Signals Detected** | **`36`** (Dashboard KPI) · **`31`** Failed Logons (Radial Threat Meter) |
 | **MITRE ATT&CK Mapped Signals** | **`90`** across **7 techniques** (`T1110.001`, `T1110.003`, `T1078.003`, `T1136.001`, `T1098`, `T1548`, `T1531`) |
 | **Detection Rules & Alerts** | **7 SPL Rules** (`WIN-01`–`04`, `LNX-01`–`03`) · **3 Live Scheduled Alerts** |
 | **Incident Reports** | **2 Full Forensic Reports** (`INC-2026-001`, `INC-2026-002`) + Reusable Template |
+
+![SOC Monitoring Home Lab - Security Overview Dashboard](screenshots/phase6-soc-dashboard.jpg)
 
 ---
 
@@ -85,6 +87,22 @@ flowchart LR
 4. **OpenSSH Process Name & Regex Tuning:** Modern Kali logs use `sshd-session[PID]` instead of `sshd[PID]`, and `Invalid user` lines omit the word `for` — reinforcing why detection rules should never hardcode brittle process names or unvalidated regexes.
 5. **Windows Multi-Value Fields:** Using `mvindex(Account_Name, 0)` vs `mvindex(Account_Name, 1)` cleanly separated **Actor** (`victur`) from **Target** (`soc_test_user`).
 6. **Splunk `<single>` Visualization Bug Fix:** Switched dashboard KPI cards from `| timechart` (displays only the final idle bucket) to `| stats count` (displays true range totals).
+
+---
+
+## Lab Screenshots (Live Proof)
+
+### 1. Multi-OS Custom Index Health (`windows_logs` + `linux_logs`)
+![Master Data Health Check](screenshots/phase5-data-health.png)
+
+### 2. Baseline Windows Security Event IDs (`4624`, `4672`, `4634`)
+![Top Windows Security Event IDs](screenshots/phase5-windows-eventcodes.jpg)
+
+### 3. Windows Attack Simulation (`4625` Brute Force, `4720` User Create, `4732` Admin Add & Cleanup)
+![Windows Attack Simulation](screenshots/phase8-windows-attacks.jpg)
+
+### 4. Kali Linux SSH Brute Force, Password Spraying & `sudo` Telemetry (`sshd-session`)
+![Linux SSH Attack Simulation](screenshots/phase8-linux-attacks.jpg)
 
 ---
 
