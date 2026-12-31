@@ -66,7 +66,8 @@ flowchart LR
 | :--- | :--- |
 | [architecture/lab-architecture.md](architecture/lab-architecture.md) | Detailed design, RAM allocation, ports & M1 troubleshooting notes |
 | [configs/splunk/indexes.conf](configs/splunk/indexes.conf) | Custom `windows_logs` & `linux_logs` index config (`512 MB` caps) |
-| [configs/windows/](configs/windows/) | Verified Windows `inputs.conf` & sanitized `outputs.conf.template` |
+| [configs/splunk/savedsearches.conf](configs/splunk/savedsearches.conf) | **Detection-as-Code:** 3 active scheduled alerts + 2 template rules |
+| [configs/windows/](configs/windows/) | Verified Windows `inputs.conf`, `outputs.conf.template` & v2 Sysmon/PowerShell blueprint |
 | [configs/linux/](configs/linux/) | Verified Kali `inputs.conf` & sanitized `outputs.conf.template` |
 | [dashboards/soc-monitoring-dashboard.xml](dashboards/soc-monitoring-dashboard.xml) | Importable Splunk Classic SimpleXML v2.1 Dark SOC Dashboard |
 | [detections/windows-spl-queries.md](detections/windows-spl-queries.md) | Windows SPL detection rules (`WIN-01`–`04`) with tuning & FP notes |
@@ -98,11 +99,17 @@ flowchart LR
 ### 2. Baseline Windows Security Event IDs (`4624`, `4672`, `4634`)
 ![Top Windows Security Event IDs](screenshots/phase5-windows-eventcodes.jpg)
 
-### 3. Windows Attack Simulation (`4625` Brute Force, `4720` User Create, `4732` Admin Add & Cleanup)
+### 3. Live Scheduled Splunk Alerts (`SOC-WIN-01`, `SOC-LNX-01`, `SOC-WIN-02`)
+![Active Splunk Scheduled Alerts](screenshots/phase7-splunk-alerts.jpg)
+
+### 4. Windows Attack Simulation (`4625` Brute Force, `4720` User Create, `4732` Admin Add & Cleanup)
 ![Windows Attack Simulation](screenshots/phase8-windows-attacks.jpg)
 
-### 4. Kali Linux SSH Brute Force, Password Spraying & `sudo` Telemetry (`sshd-session`)
+### 5. Kali Linux SSH Brute Force, Password Spraying & `sudo` Telemetry (`sshd-session`)
 ![Linux SSH Attack Simulation](screenshots/phase8-linux-attacks.jpg)
+
+### 6. MITRE ATT&CK Live Coverage (`90` Mapped Security Signals Across 7 Techniques)
+![MITRE ATT&CK Coverage Table](screenshots/phase10-mitre-coverage.jpg)
 
 ---
 
