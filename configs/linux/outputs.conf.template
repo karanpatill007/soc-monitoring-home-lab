@@ -1,0 +1,11 @@
+# Sanitized Kali Linux Splunk Universal Forwarder outputs.conf template
+# Location on Kali: /opt/splunkforwarder/etc/system/local/outputs.conf
+# Replace <SPLUNK_HOST_IP> with your Splunk Enterprise receiving IP (e.g., 192.168.64.1)
+
+[tcpout]
+defaultGroup = default-autolb-group
+
+[tcpout:default-autolb-group]
+server = <SPLUNK_HOST_IP>:9997
+
+[tcpout-server://<SPLUNK_HOST_IP>:9997]

@@ -1,0 +1,244 @@
+<form version="1.1" theme="dark" refresh="120">
+  <label>SOC Monitoring Home Lab - Security Overview</label>
+  <description>Enterprise-style SOC Command Center for Windows 11 Pro (ARM64) and Kali Linux (ARM64) running on MacBook Air M1 (8 GB RAM).</description>
+
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="time_tok" searchWhenChanged="true">
+      <label>Time Range</label>
+      <default>
+        <earliest>-7d@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="dropdown" token="host_tok" searchWhenChanged="true">
+      <label>Endpoint Filter</label>
+      <choice value="*">All Endpoints</choice>
+      <choice value="WIN-OS2H1UVM44M">Windows 11 Pro (WIN-OS2H1UVM44M)</choice>
+      <choice value="kali">Kali Linux (kali)</choice>
+      <default>*</default>
+    </input>
+  </fieldset>
+
+  <row>
+    <panel>
+      <title>Total Ingested Events</title>
+      <single>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" | stats count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x1e3a5f","0x0284c7"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="showSparkline">0</option>
+        <option name="showTrendIndicator">0</option>
+        <option name="underLabel">windows_logs + linux_logs</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>Windows Events (windows_logs)</title>
+      <single>
+        <search>
+          <query>index=windows_logs host="$host_tok$" | stats count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x1e3a5f","0x2563eb"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="showSparkline">0</option>
+        <option name="showTrendIndicator">0</option>
+        <option name="underLabel">WIN-OS2H1UVM44M (ARM64)</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>Linux Events (linux_logs)</title>
+      <single>
+        <search>
+          <query>index=linux_logs host="$host_tok$" | stats count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x1e3a5f","0x0d9488"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="showSparkline">0</option>
+        <option name="showTrendIndicator">0</option>
+        <option name="underLabel">kali (aarch64)</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>High-Risk Signals (Failed + Priv Esc)</title>
+      <single>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" ((sourcetype="WinEventLog:Security" EventCode IN (4625,4720,4726,4728,4732)) OR (sourcetype="linux_secure" ("Failed password" OR "Invalid user" OR "authentication failure" OR "useradd" OR "new user"))) | stats count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x16a34a","0xf59e0b","0xdc2626"]</option>
+        <option name="rangeValues">[0,4]</option>
+        <option name="showSparkline">0</option>
+        <option name="showTrendIndicator">0</option>
+        <option name="underLabel">Green: 0 | Amber: 1-4 | Red: 5+</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Event Volume Timeline by Sourcetype (Area Trend)</title>
+      <chart>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" | timechart span=30m count by sourcetype</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">area</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.chart.nullValueMode">zero</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.seriesColors">[0x38bdf8,0x818cf8,0x2dd4bf,0xf59e0b,0xf43f5e]</option>
+        <option name="height">280</option>
+        <option name="drilldown">all</option>
+      </chart>
+    </panel>
+
+    <panel>
+      <title>Log Source Distribution (Donut)</title>
+      <chart>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" | stats count by sourcetype</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.chart.sliceCollapsingThreshold">0.01</option>
+        <option name="charting.seriesColors">[0x38bdf8,0x2dd4bf,0x818cf8,0xf59e0b,0xf43f5e]</option>
+        <option name="height">280</option>
+        <option name="drilldown">all</option>
+      </chart>
+    </panel>
+
+    <panel>
+      <title>Failed Login Threat Meter</title>
+      <chart>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" ((sourcetype="WinEventLog:Security" EventCode=4625) OR (sourcetype="linux_secure" ("Failed password" OR "authentication failure" OR "Invalid user"))) | stats count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">radialGauge</option>
+        <option name="charting.chart.rangeValues">[0,5,15,35]</option>
+        <option name="charting.gaugeColors">[0x22c55e,0xf59e0b,0xdc2626]</option>
+        <option name="charting.chart.style">shiny</option>
+        <option name="height">280</option>
+        <option name="drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Top Windows Security Event IDs</title>
+      <chart>
+        <search>
+          <query>index=windows_logs host="$host_tok$" sourcetype="WinEventLog:Security" | eval EventLabel=case(EventCode="4624","4624 - Logon Success",EventCode="4625","4625 - Logon Failed",EventCode="4634","4634 - Logoff",EventCode="4672","4672 - Special Priv Logon",EventCode="4720","4720 - User Created",EventCode="4726","4726 - User Deleted",EventCode="4728","4728 - Added to Global Group",EventCode="4732","4732 - Added to Local Group",true(),EventCode." - Other") | stats count by EventLabel | sort - count | head 10</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.chart.showDataLabels">all</option>
+        <option name="charting.legend.placement">none</option>
+        <option name="charting.seriesColors">[0x38bdf8]</option>
+        <option name="height">270</option>
+        <option name="drilldown">all</option>
+      </chart>
+    </panel>
+
+    <panel>
+      <title>Linux Authentication Activity Breakdown</title>
+      <chart>
+        <search>
+          <query>index=linux_logs host="$host_tok$" sourcetype="linux_secure" | eval EventType=case(like(_raw, "%Failed password%"), "SSH Failed", like(_raw, "%Invalid user%"), "Invalid User", like(_raw, "%Accepted password%"), "SSH Accepted", like(_raw, "%sudo%"), "Sudo Command", like(_raw, "%useradd%"), "User Created", like(_raw, "%session opened%"), "Session Opened", like(_raw, "%session closed%"), "Session Closed", true(), "Other Auth") | stats count by EventType | sort - count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.showDataLabels">all</option>
+        <option name="charting.legend.placement">none</option>
+        <option name="charting.seriesColors">[0x2dd4bf]</option>
+        <option name="height">270</option>
+        <option name="drilldown">all</option>
+      </chart>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Top Privileged / Active Events by Host &amp; Sourcetype</title>
+      <table>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" | stats count as Events, latest(_time) as last_epoch by index, host, sourcetype | eval AgeMin=round((now()-last_epoch)/60, 1) | eval Health=if(AgeMin &lt;= 60, "ONLINE", if(AgeMin &lt;= 1440, "IDLE", "STALE")) | eval LastSeen=strftime(last_epoch, "%Y-%m-%d %H:%M:%S") | table Health, index, host, sourcetype, Events, LastSeen | sort - Events</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="count">10</option>
+        <option name="drilldown">row</option>
+        <format type="color" field="Health">
+          <colorPalette type="map">{"ONLINE":#16a34a,"IDLE":#f59e0b,"STALE":#dc2626}</colorPalette>
+        </format>
+        <format type="color" field="Events">
+          <colorPalette type="minMidMax" maxColor="#0284c7" minColor="#1e293b"></colorPalette>
+          <scale type="minMidMax"></scale>
+        </format>
+      </table>
+    </panel>
+
+    <panel>
+      <title>SOC Severity Summary (Auto-Classified)</title>
+      <chart>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" | eval Severity=case(sourcetype="WinEventLog:Security" AND EventCode IN (4720,4726,4728,4732), "HIGH", sourcetype="WinEventLog:Security" AND EventCode=4625, "HIGH", sourcetype="linux_secure" AND (like(_raw, "%Failed password%") OR like(_raw, "%Invalid user%") OR like(_raw, "%useradd%")), "HIGH", sourcetype="WinEventLog:Security" AND EventCode=4672, "MEDIUM", sourcetype="linux_secure" AND like(_raw, "%sudo%"), "MEDIUM", sourcetype="WinEventLog:Security" AND EventCode=4624, "LOW", true(), "INFO") | stats count by Severity | eval order=case(Severity="HIGH",1,Severity="MEDIUM",2,Severity="LOW",3,true(),4) | sort order | fields Severity, count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xdc2626,0xf59e0b,0x38bdf8,0x64748b]</option>
+        <option name="height">250</option>
+        <option name="drilldown">all</option>
+      </chart>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Live SOC L1 Triage Queue (Auto Severity + MITRE Mapping)</title>
+      <table>
+        <search>
+          <query>index IN (windows_logs, linux_logs) host="$host_tok$" ((sourcetype="WinEventLog:Security" EventCode IN (4624,4625,4672,4720,4726,4728,4732)) OR (sourcetype="linux_secure" ("sudo" OR "Failed password" OR "Accepted password" OR "Invalid user" OR "useradd" OR "new user"))) | eval Severity=case(EventCode IN (4720,4726,4728,4732) OR EventCode=4625 OR like(_raw, "%Failed password%") OR like(_raw, "%Invalid user%") OR like(_raw, "%useradd%"), "HIGH", EventCode=4672 OR like(_raw, "%sudo%"), "MEDIUM", true(), "LOW") | eval MITRE=case(EventCode=4625 OR like(_raw, "%Failed password%") OR like(_raw, "%Invalid user%"), "T1110 - Brute Force", EventCode=4720 OR like(_raw, "%useradd%"), "T1136 - Create Account", EventCode IN (4728,4732), "T1098 - Account Manipulation", EventCode=4672 OR like(_raw, "%sudo%"), "T1548 - Privilege Escalation", EventCode=4624 OR like(_raw, "%Accepted password%"), "T1078 - Valid Accounts", true(), "Monitoring") | eval Time=strftime(_time, "%Y-%m-%d %H:%M:%S") | table Time, Severity, host, sourcetype, EventCode, MITRE, _raw | sort - Time | head 25</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="count">12</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">row</option>
+        <format type="color" field="Severity">
+          <colorPalette type="map">{"HIGH":#dc2626,"MEDIUM":#f59e0b,"LOW":#0284c7}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+</form>

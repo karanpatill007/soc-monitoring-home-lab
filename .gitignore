@@ -1,0 +1,54 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Large installers & VM images (never commit!)
+*.dmg
+*.pkg
+*.tgz
+*.tar.gz
+*.zip
+*.iso
+*.msi
+*.deb
+*.rpm
+*.utm/
+*.qcow2
+*.vmdk
+*.vdi
+
+# Splunk runtime data & databases
+var/
+splunkdb/
+*.pid
+*.log
+
+# Secrets, credentials & tokens (CRITICAL SECURITY HYGIENE)
+.env
+*.env
+*.secret
+splunk.secret
+passwd
+*password*
+*token*
+*credential*
+*.pem
+*.key
+*.pfx
+*.cert
+server.conf.local
+
+# Raw lab dumps containing local/personal data
+raw-logs/
+pcaps/
+*.pcap
+*.pcapng
+*.evtx
+
+# Editor / IDE temporary files
+.vscode/
+.idea/
+*.swp
+*.swo

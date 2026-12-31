@@ -41,9 +41,9 @@ flowchart LR
 | Splunk Enterprise (`10.9.0.3`) | Running (`~770 MB` idle RAM) | Ports `TCP *:8000` (Web UI) and `TCP *:9997` (Receiving) verified `LISTEN` |
 
 ### Key Architecture Notes for Apple Silicon (M1)
-1. **Splunk Enterprise on macOS M1:** Uses Rosetta 2 translation (works cleanly for lab workloads). Avoid enabling `boot-start` on 8 GB RAM; start/stop manually (`splunk start` / `splunk stop`).
+1. **Splunk Enterprise on macOS M1:** Splunk `10.9.0.3` runs directly on the macOS host (manifest reports `darwin-arm64`; Rosetta 2 is also installed). Avoid enabling `boot-start` on 8 GB RAM; start/stop manually (`splunk start` / `splunk stop`).
 2. **Windows 11 Pro ARM64:** Although Splunk does not ship a native Windows ARM64 Universal Forwarder, testing **Splunk Universal Forwarder `10.9.0.3` (x64 MSI)** under Windows 11 ARM64 emulation succeeded in this lab (`splunk-winevtlog.exe` running and actively forwarding `WinEventLog:Security`, `WinEventLog:System`, and `WinEventLog:Application` to `192.168.64.1:9997`). *(Verified Phase 3 initial counts: Security=24, System=192, Application=67.)*
-3. **Kali Linux ARM64 (`aarch64`):** Native Linux ARM64 Universal Forwarder is supported.
+3. **Kali Linux ARM64 (`aarch64`):** Native Linux ARM64 Universal Forwarder (`.deb`, 98.2 MB) verified working. `rsyslog` installed to generate `/var/log/auth.log` and `/var/log/syslog`; least-privilege access granted via `usermod -aG adm splunkfwd`. *(Verified Phase 4 initial counts: `linux_secure`=66, `syslog`=632.)*
 
 ---
 
